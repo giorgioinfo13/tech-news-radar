@@ -1,7 +1,7 @@
 # Local development
 
 Run all commands from the repository root unless a step changes the directory.
-The current scaffold requires Python 3.13, Node.js 24, npm, and access to the
+The current scaffold requires Python 3.15, Node.js 24, npm, and access to the
 Supabase project. Version hints are in `.python-version` and `.nvmrc`. Docker is
 required only for the isolated local PostgreSQL test service.
 
@@ -29,7 +29,7 @@ cd frontend
 npm ci
 ```
 
-Use Python 3.13 when you create the virtual environment. The backend dependency
+Use Python 3.15 when you create the virtual environment. The backend dependency
 range intentionally matches that version until other Python versions are tested.
 
 ## Configure the database

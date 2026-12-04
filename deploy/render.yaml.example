@@ -7,7 +7,7 @@ services:
     plan: free
     branch: main
     autoDeployTrigger: "off"
-    # Repository root: .python-version pins Python 3.13; no Docker required.
+    # Repository root: .python-version pins Python 3.15; no Docker required.
     buildCommand: pip install -r backend/requirements.txt
     startCommand: cd backend && uvicorn app.main:create_app --factory --host 0.0.0.0 --port "$PORT" --workers 1 --no-access-log
     healthCheckPath: /api/health

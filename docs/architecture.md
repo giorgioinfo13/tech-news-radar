@@ -176,7 +176,7 @@ bodies or request URLs. There is no automatic history retention policy yet.
 A single `CollectionScheduler` thread belongs to the FastAPI lifespan. It shares the
 application's collector and uses Python's `threading.Event` for interruptible waits.
 This periodic loop needs no APScheduler dependency or persistent job store.
-See [Python event objects](https://docs.python.org/3.13/library/threading.html#event-objects)
+See [Python event objects](https://docs.python.org/3.15/library/threading.html#event-objects)
 and [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/).
 
 After each poll delay, the worker reads enabled source IDs, ordered by never-attempted and oldest attempt time.

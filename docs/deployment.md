@@ -416,7 +416,7 @@ for the repository-level deployment switch.
 
 #### Deployment settings and verification
 
-Render: use the repository root, Python 3.13 from `.python-version`, and the
+Render: use the repository root, Python 3.15 from `.python-version`, and the
 commands in the template. `pip install -r backend/requirements.txt` uses pinned
 requirements. The start command binds `$PORT` on `0.0.0.0`, with one Uvicorn
 worker and access logs disabled. No disk stores application data. Upload the CA

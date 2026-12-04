@@ -28,7 +28,7 @@ consumi non disponibili sono indicati esplicitamente.
 
 ## Quickstart locale
 
-Requisiti: Python 3.13, Node.js 24, npm e accesso al progetto Supabase.
+Requisiti: Python 3.15, Node.js 24, npm e accesso al progetto Supabase.
 
 ```sh
 git clone https://github.com/giorgioinfo13/tech-news-radar.git

@@ -27,7 +27,7 @@ explicitly marked.
 
 ## Local quickstart
 
-Requirements: Python 3.13, Node.js 24, npm, and access to the Supabase project.
+Requirements: Python 3.15, Node.js 24, npm, and access to the Supabase project.
 
 ```sh
 git clone https://github.com/giorgioinfo13/tech-news-radar.git
