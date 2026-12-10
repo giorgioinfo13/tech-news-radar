@@ -147,7 +147,7 @@ def validate_output(data: dict, articles: list[dict], counted: int) -> dict:
         ):
             raise ValueError
         content = "".join(p["text"] for p in parts)
-    except (KeyError, TypeError, ValueError, AttributeError):
+    except KeyError, TypeError, ValueError, AttributeError:
         raise AIUnavailable(
             "invalid_output", 3600, {**diagnostic, "output_issue": "response_shape"}
         ) from None
@@ -254,7 +254,7 @@ class Gemini:
         except AIUnavailable as exc:
             exc.diagnostics = {**diagnostics, **exc.diagnostics}
             raise
-        except (httpx.HTTPError, TimeoutError):
+        except httpx.HTTPError, TimeoutError:
             raise AIUnavailable("uncertain", 3600, diagnostics) from None
 
     async def generate(

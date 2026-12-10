@@ -59,5 +59,5 @@ def validate_content(content: str, articles: list[dict]) -> dict:
         if any(error["type"] == "json_invalid" for error in errors):
             diagnostic = {"output_issue": "invalid_json"}
         raise AIUnavailable("invalid_output", 3600, diagnostics=diagnostic) from None
-    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+    except KeyError, IndexError, TypeError, ValueError, AttributeError:
         raise AIUnavailable("invalid_output", 3600, diagnostics=diagnostic) from None

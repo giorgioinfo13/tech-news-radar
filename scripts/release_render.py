@@ -76,7 +76,7 @@ def release(preflight=False):
 if __name__ == "__main__":
     try:
         release(preflight="--preflight" in sys.argv)
-    except (OSError, ValueError, KeyError, RuntimeError):
+    except OSError, ValueError, KeyError, RuntimeError:
         print(
             "Render release failed. Check the Render deployment before retrying.", file=sys.stderr
         )

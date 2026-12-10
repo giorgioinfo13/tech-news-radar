@@ -87,10 +87,10 @@ class GoogleIdentityVerifier:
                 ):
                     return True
             return False
-        except (httpx.HTTPError, AuthenticationUnavailable):
+        except httpx.HTTPError, AuthenticationUnavailable:
             self._retry_at = monotonic() + 10
             raise AuthenticationUnavailable from None
-        except (ValueError, TypeError, AttributeError, RecursionError):
+        except ValueError, TypeError, AttributeError, RecursionError:
             return False
         finally:
             self._lock.release()

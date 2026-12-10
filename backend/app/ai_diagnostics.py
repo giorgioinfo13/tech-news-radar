@@ -18,7 +18,7 @@ def retry_after(value: str | None, now: datetime) -> tuple[int | None, str]:
                 seconds = max(0, ceil((date - now).total_seconds()))
                 if seconds <= 9_999_999:
                     return seconds, "http_date"
-        except (ValueError, TypeError, OverflowError):
+        except ValueError, TypeError, OverflowError:
             pass
     return None, "unparsed"
 

@@ -115,7 +115,7 @@ class Settings(BaseSettings):
                 and bool(url.query.get("sslrootcert"))
                 and bool(re.fullmatch(r"tnr_app(?:\.[a-z0-9]+)?", url.username or ""))
             )
-        except (ArgumentError, ValueError, TypeError):
+        except ArgumentError, ValueError, TypeError:
             valid = False
         if not valid:
             raise ValueError(

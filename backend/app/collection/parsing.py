@@ -52,7 +52,7 @@ def article_url(value: str, base: str) -> str | None:
     try:
         absolute = urljoin(base, value.strip())
         parsed = httpx.URL(absolute)
-    except (ValueError, httpx.InvalidURL):
+    except ValueError, httpx.InvalidURL:
         return None
     if (
         parsed.scheme not in {"https", "http"}
@@ -147,7 +147,7 @@ def parse_feed(
         if date := item.get("published_parsed"):
             try:
                 published = datetime.fromtimestamp(calendar.timegm(date), UTC)
-            except (ValueError, OverflowError, OSError):
+            except ValueError, OverflowError, OSError:
                 pass
         summary = item.get("summary", "")
         if not summary and item.get("content"):

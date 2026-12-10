@@ -109,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
                 user_id = set_access(session, args.subject, active=args.command == "activate")
         print(f"Access operation completed for application user {user_id}")
         return 0
-    except (ValueError, SQLAlchemyError):
+    except ValueError, SQLAlchemyError:
         # Driver errors and configuration validation can contain credentials.
         print("Access operation failed. Check configuration, migrations, and identity conflicts.")
         return 1
