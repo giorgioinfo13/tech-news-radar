@@ -41,5 +41,8 @@ backend/data/
 # Local review skill: no explicit upstream license at the recorded revision.
 .agents/skills/web-design-guidelines/
 
+# Optional local copy of Modern Web Guidance and its guides
+/.agents/skills/modern-web-guidance/
+
 # Local agent investigation notes and work logs
 docs/agent-notes/

@@ -75,3 +75,27 @@ schema, query, connection, and RLS work. It does not replace SQLAlchemy or Alemb
 require advanced database features, or authorize remote operations. Read the
 relevant reference files for each task and verify version-sensitive advice against
 current official documentation. Future upstream updates require explicit review.
+
+## Modern Web Guidance
+
+On 2026-12-12 the Codex skill installer copied `skills/modern-web-guidance`
+from [GoogleChrome/modern-web-guidance at the reviewed revision](https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance).
+The installer used `--method download`, `--ref 583b65a74d801452949eee62242c1e432b804b1e`,
+and `--dest .agents/skills`. All 216 upstream files, including the guides, are
+unchanged. Git ignores this optional local copy. To install it in a new clone,
+repeat the pinned installer steps above, then copy the [upstream Apache 2.0 license](https://github.com/GoogleChrome/modern-web-guidance/blob/583b65a74d801452949eee62242c1e432b804b1e/LICENSE)
+into `.agents/skills/modern-web-guidance/LICENSE`.
+The reviewed tree contains no separate NOTICE file.
+
+The [npm CLI release](https://www.npmjs.com/package/modern-web-guidance/v/1.0.4)
+is a separate distribution. It requires Node >=22 and includes search, retrieval,
+and the legacy scanner. Run it from the project root using
+`npx.cmd -y modern-web-guidance@1.0.4` on Windows. npm caches the CLI outside
+the checkout. The application has no dependency on it. The root `.mwgrc`
+disables CLI telemetry, which can include search queries.
+
+[Project instructions](../AGENTS.md#modern-web-guidance) override upstream
+`@latest` examples and define the scope of guide use. Updates are manual.
+Review the proposed Git revision, license and notices, and exact npm version
+before replacing either pin. Verify the copied files, telemetry setting, search,
+and retrieval, then update both the project instructions and this record.

@@ -86,6 +86,7 @@ automatic discovery depends on the agent. They do not override user instructions
 - [security-review](.agents/skills/security-review/SKILL.md): review concrete security boundaries, especially external feeds.
 - [ste-documentation](.agents/skills/ste-documentation/SKILL.md): English technical documentation, without claiming certified compliance.
 - [frontend-design](.agents/skills/frontend-design/SKILL.md): visual direction and implementation, following the selected editorial design.
+- [Modern Web Guidance](#modern-web-guidance) supports HTML, CSS, and client-side JavaScript decisions alongside frontend-design and web-design-guidelines. Git ignores the optional local skill. See the [installation details](.agents/PROVENANCE.md#modern-web-guidance) to enable skill discovery in a new clone.
 - [supabase-postgres-best-practices](.agents/skills/supabase-postgres-best-practices/SKILL.md): PostgreSQL schema, migrations, queries, connection management, privileges, and RLS guidance.
 - `web-design-guidelines`: optional local UI review skill in `.agents/skills/web-design-guidelines/`; excluded from Git. Installation details are in the provenance document.
 
@@ -98,6 +99,29 @@ Source revision and adoption limits are in [skill provenance](.agents/PROVENANCE
 Read the PostgreSQL skill before PostgreSQL database work. Apply only guidance
 relevant to the approved phase; keep SQLAlchemy and Alembic as the project's
 database tools. Installing a skill does not authorize cloud changes or migrations.
+
+### Modern Web Guidance
+
+Start new platform choices with Baseline Widely available. This criterion does
+not certify existing code. For newer features, check browser compatibility and
+verify that the interaction remains usable when the feature is unavailable.
+The approved editorial design, Italian sentence case, local fonts, API behavior,
+TypeScript, and project conventions take priority over guide examples.
+
+Run the CLI from the repository root so it reads the project’s `.mwgrc`
+with telemetry disabled. On Windows, use the pinned commands below. These
+instructions override the upstream skill’s runner and all references to `@latest`.
+
+```powershell
+npx.cmd -y modern-web-guidance@1.0.4 search "light dismiss dialog" --skill-version 2026_12_03-43a3eefc
+npx.cmd -y modern-web-guidance@1.0.4 retrieve "<id from search>"
+```
+
+Search for the requested interaction and retrieve only relevant guides. Avoid
+loading the whole catalog. The guides do not authorize new libraries, casts to
+`any`, polyfills, Vite target changes, authentication changes, Web AI, or new
+features. Installation does not authorize a general legacy scan or automatic
+modernization. Update the skill and CLI only after explicit review.
 
 ## Verification
 
